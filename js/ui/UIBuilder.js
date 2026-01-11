@@ -228,16 +228,6 @@ export class UIBuilder {
   createGlobalPanel() {
     const panel = this.createPanel('global', 'Global Settings');
 
-    // Responsive sizing info message
-    const infoDiv = document.createElement('div');
-    infoDiv.className = 'info-message';
-    infoDiv.innerHTML = `
-      <p><strong>📐 Responsive Sizing</strong></p>
-      <p>The clock automatically adapts to your container size.
-      Width and height are no longer configurable.</p>
-    `;
-    panel.appendChild(infoDiv);
-
     // Background color (grayscale)
     this.addColorControl(panel, 'Background Color', 'global.backgroundColor');
 
