@@ -130,6 +130,18 @@
             window.previewClock = previewClock;
             window.uiBuilder = uiBuilder;
 
+            // Fullscreen toggle on F key for preview
+            document.addEventListener('keydown', (e) => {
+                if (e.key.toLowerCase() === 'f') {
+                    const previewContainer = document.getElementById('preview-container');
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    } else {
+                        previewContainer.requestFullscreen().catch(console.error);
+                    }
+                }
+            });
+
             console.log('Configuration Builder initialized');
         });
     </script>

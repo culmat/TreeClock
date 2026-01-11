@@ -19,5 +19,19 @@
 
     <!-- Import and initialize the application -->
     <script type="module" src="js/main.js"></script>
+
+    <!-- Fullscreen toggle on F key -->
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'f') {
+                const container = document.getElementById('container');
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    container.requestFullscreen().catch(console.error);
+                }
+            }
+        });
+    </script>
 </body>
 </html>
