@@ -61,6 +61,23 @@
             const uiBuilder = new UIBuilder('config-controls', configManager, previewClock);
             uiBuilder.build();
 
+            // Handle URL hash for tab navigation (bookmarking)
+            const handleHashChange = () => {
+                const hash = window.location.hash.substring(1); // Remove the '#'
+                if (hash) {
+                    const tabButton = document.querySelector(`.tab[data-tab="${hash}"]`);
+                    if (tabButton) {
+                        tabButton.click();
+                    }
+                }
+            };
+
+            // Check hash on page load
+            handleHashChange();
+
+            // Listen for hash changes (back/forward navigation)
+            window.addEventListener('hashchange', handleHashChange);
+
             // FPS counter
             let lastTime = performance.now();
             let frameCount = 0;

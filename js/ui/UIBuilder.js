@@ -121,6 +121,9 @@ export class UIBuilder {
         tab.classList.add('active');
         const tabName = tab.dataset.tab;
         document.getElementById(`${tabName}-panel`).classList.add('active');
+
+        // Update URL hash for bookmarking
+        window.location.hash = tabName;
       });
     });
 
