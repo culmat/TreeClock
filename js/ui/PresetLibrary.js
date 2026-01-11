@@ -42,7 +42,7 @@ export class PresetLibrary {
           hourParams: {
             da: 0.4,
             dl: 0.75,
-            ar: 0.6,
+            ar: 0.06,
             baseLength: 80,
             maxDepthRange: [2, 6],
             strokeWidthFactor: 1.5,
@@ -51,7 +51,7 @@ export class PresetLibrary {
           minuteParams: {
             da: 0.5,
             dl: 0.8,
-            ar: 0.7,
+            ar: 0.07,
             baseLength: 110,
             maxDepthRange: [3, 8],
             strokeWidthFactor: 1.0,
@@ -60,7 +60,7 @@ export class PresetLibrary {
           secondParams: {
             da: 0.6,
             dl: 0.82,
-            ar: 0.8,
+            ar: 0.08,
             baseLength: 140,
             maxDepthRange: [4, 10],
             strokeWidthFactor: 0.8,
