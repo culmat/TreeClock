@@ -8,20 +8,32 @@ export class TreeHand {
     this.svgGroup = config.svgGroup;
     this.branches = [];
 
+    // Store relative baseLength
     this.params = {
       da: config.da || 0.5,
       dl: config.dl || 0.8,
       ar: config.ar || 0.7,
-      baseLength: config.baseLength || 130,
+      baseLength: config.baseLength || 0.13, // Now relative to viewBox!
       maxDepthRange: config.maxDepthRange || [1, 10],
       strokeWidthFactor: config.strokeWidthFactor || 1.0,
       color: config.color || '#777777'
     };
 
+    // Fixed viewBox size
+    this.VIEWBOX_SIZE = 1000;
     this.currentDepth = this.params.maxDepthRange[0];
     this.rotation = 0;
-    this.centerX = config.centerX || 400;
-    this.centerY = config.centerY || 400;
+    this.centerX = config.centerX || this.VIEWBOX_SIZE / 2;
+    this.centerY = config.centerY || this.VIEWBOX_SIZE / 2;
+  }
+
+  /**
+   * Calculate absolute baseLength from relative value
+   * @returns {number} Absolute baseLength in viewBox coordinates
+   */
+  getAbsoluteBaseLength() {
+    // Convert relative (0-1) to absolute based on viewBox size
+    return this.params.baseLength * this.VIEWBOX_SIZE;
   }
 
   createSeed() {
@@ -30,7 +42,7 @@ export class TreeHand {
       x: this.centerX,
       y: this.centerY,
       a: 0,
-      l: this.params.baseLength,
+      l: this.getAbsoluteBaseLength(), // Use calculated absolute value
       d: 0
     };
   }

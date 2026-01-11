@@ -32,8 +32,6 @@ export class PresetLibrary {
         description: 'Balanced, traditional tree clock with moderate complexity',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#ffffff',
             enableGlow: false,
             enableBlur: false,
@@ -43,7 +41,7 @@ export class PresetLibrary {
             da: 0.4,
             dl: 0.75,
             ar: 0.06,
-            baseLength: 80,
+            baseLength: 0.1, // 80/800
             maxDepthRange: [2, 6],
             strokeWidthFactor: 1.5,
             color: '#333333'
@@ -52,7 +50,7 @@ export class PresetLibrary {
             da: 0.5,
             dl: 0.8,
             ar: 0.07,
-            baseLength: 110,
+            baseLength: 0.1375, // 110/800
             maxDepthRange: [3, 8],
             strokeWidthFactor: 1.0,
             color: '#555555'
@@ -61,7 +59,7 @@ export class PresetLibrary {
             da: 0.6,
             dl: 0.82,
             ar: 0.08,
-            baseLength: 140,
+            baseLength: 0.175, // 140/800
             maxDepthRange: [4, 10],
             strokeWidthFactor: 0.8,
             color: '#777777'
@@ -74,8 +72,6 @@ export class PresetLibrary {
         description: 'Simple, sparse trees with low complexity and wide angles',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#fafafa',
             enableGlow: false,
             enableBlur: false,
@@ -85,7 +81,7 @@ export class PresetLibrary {
             da: 0.7,
             dl: 0.85,
             ar: 0.3,
-            baseLength: 70,
+            baseLength: 0.0875, // 70/800
             maxDepthRange: [1, 4],
             strokeWidthFactor: 1.2,
             color: '#444444'
@@ -94,7 +90,7 @@ export class PresetLibrary {
             da: 0.75,
             dl: 0.85,
             ar: 0.4,
-            baseLength: 90,
+            baseLength: 0.1125, // 90/800
             maxDepthRange: [2, 5],
             strokeWidthFactor: 1.0,
             color: '#666666'
@@ -103,7 +99,7 @@ export class PresetLibrary {
             da: 0.8,
             dl: 0.87,
             ar: 0.5,
-            baseLength: 110,
+            baseLength: 0.1375, // 110/800
             maxDepthRange: [2, 6],
             strokeWidthFactor: 0.8,
             color: '#888888'
@@ -116,8 +112,6 @@ export class PresetLibrary {
         description: 'Intricate, complex trees with high depth and narrow angles',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#ffffff',
             enableGlow: false,
             enableBlur: false,
@@ -127,7 +121,7 @@ export class PresetLibrary {
             da: 0.3,
             dl: 0.7,
             ar: 0.8,
-            baseLength: 90,
+            baseLength: 0.1125, // 90/800
             maxDepthRange: [3, 8],
             strokeWidthFactor: 1.8,
             color: '#222222'
@@ -136,7 +130,7 @@ export class PresetLibrary {
             da: 0.35,
             dl: 0.72,
             ar: 0.85,
-            baseLength: 120,
+            baseLength: 0.15, // 120/800
             maxDepthRange: [4, 10],
             strokeWidthFactor: 1.2,
             color: '#444444'
@@ -145,7 +139,7 @@ export class PresetLibrary {
             da: 0.4,
             dl: 0.75,
             ar: 0.9,
-            baseLength: 150,
+            baseLength: 0.1875, // 150/800
             maxDepthRange: [5, 12],
             strokeWidthFactor: 0.9,
             color: '#666666'
@@ -158,8 +152,6 @@ export class PresetLibrary {
         description: 'Each hand has distinctly different parameters for varied appearance',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#f5f5f5',
             enableGlow: false,
             enableBlur: false,
@@ -169,7 +161,7 @@ export class PresetLibrary {
             da: 0.3,
             dl: 0.7,
             ar: 0.3,
-            baseLength: 60,
+            baseLength: 0.075, // 60/800
             maxDepthRange: [2, 5],
             strokeWidthFactor: 2.0,
             color: '#000000'
@@ -178,7 +170,7 @@ export class PresetLibrary {
             da: 0.6,
             dl: 0.85,
             ar: 0.8,
-            baseLength: 100,
+            baseLength: 0.125, // 100/800
             maxDepthRange: [3, 7],
             strokeWidthFactor: 1.0,
             color: '#555555'
@@ -187,7 +179,7 @@ export class PresetLibrary {
             da: 0.8,
             dl: 0.9,
             ar: 0.5,
-            baseLength: 130,
+            baseLength: 0.1625, // 130/800
             maxDepthRange: [4, 9],
             strokeWidthFactor: 0.5,
             color: '#aaaaaa'
@@ -200,8 +192,6 @@ export class PresetLibrary {
         description: 'Rapid growth/shrink cycles with quick animations',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#ffffff',
             enableGlow: false,
             enableBlur: false,
@@ -211,7 +201,7 @@ export class PresetLibrary {
             da: 0.5,
             dl: 0.8,
             ar: 0.7,
-            baseLength: 70,
+            baseLength: 0.0875, // 70/800
             maxDepthRange: [1, 5],
             strokeWidthFactor: 1.5,
             color: '#333333'
@@ -220,7 +210,7 @@ export class PresetLibrary {
             da: 0.55,
             dl: 0.82,
             ar: 0.75,
-            baseLength: 95,
+            baseLength: 0.11875, // 95/800
             maxDepthRange: [2, 6],
             strokeWidthFactor: 1.2,
             color: '#555555'
@@ -229,7 +219,7 @@ export class PresetLibrary {
             da: 0.6,
             dl: 0.85,
             ar: 0.8,
-            baseLength: 120,
+            baseLength: 0.15, // 120/800
             maxDepthRange: [3, 7],
             strokeWidthFactor: 1.0,
             color: '#777777'
@@ -242,8 +232,6 @@ export class PresetLibrary {
         description: 'Slow, meditative growth cycles with subtle changes',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#fafafa',
             enableGlow: true,
             enableBlur: false,
@@ -253,7 +241,7 @@ export class PresetLibrary {
             da: 0.45,
             dl: 0.78,
             ar: 0.5,
-            baseLength: 75,
+            baseLength: 0.09375, // 75/800
             maxDepthRange: [3, 7],
             strokeWidthFactor: 1.3,
             color: '#3a3a3a'
@@ -262,7 +250,7 @@ export class PresetLibrary {
             da: 0.5,
             dl: 0.8,
             ar: 0.6,
-            baseLength: 100,
+            baseLength: 0.125, // 100/800
             maxDepthRange: [4, 9],
             strokeWidthFactor: 1.0,
             color: '#5a5a5a'
@@ -271,7 +259,7 @@ export class PresetLibrary {
             da: 0.55,
             dl: 0.82,
             ar: 0.7,
-            baseLength: 125,
+            baseLength: 0.15625, // 125/800
             maxDepthRange: [5, 11],
             strokeWidthFactor: 0.8,
             color: '#7a7a7a'
@@ -284,8 +272,6 @@ export class PresetLibrary {
         description: 'Pure black and white with stark contrast',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#ffffff',
             enableGlow: false,
             enableBlur: false,
@@ -295,7 +281,7 @@ export class PresetLibrary {
             da: 0.4,
             dl: 0.75,
             ar: 0.6,
-            baseLength: 80,
+            baseLength: 0.1, // 80/800
             maxDepthRange: [2, 6],
             strokeWidthFactor: 1.8,
             color: '#000000'
@@ -304,7 +290,7 @@ export class PresetLibrary {
             da: 0.5,
             dl: 0.8,
             ar: 0.7,
-            baseLength: 110,
+            baseLength: 0.1375, // 110/800
             maxDepthRange: [3, 8],
             strokeWidthFactor: 1.2,
             color: '#404040'
@@ -313,7 +299,7 @@ export class PresetLibrary {
             da: 0.6,
             dl: 0.82,
             ar: 0.8,
-            baseLength: 140,
+            baseLength: 0.175, // 140/800
             maxDepthRange: [4, 10],
             strokeWidthFactor: 0.8,
             color: '#808080'
@@ -326,8 +312,6 @@ export class PresetLibrary {
         description: 'Gentle glow effect for a dreamy aesthetic',
         config: {
           global: {
-            width: 800,
-            height: 800,
             backgroundColor: '#f8f8f8',
             enableGlow: true,
             enableBlur: false,
@@ -337,7 +321,7 @@ export class PresetLibrary {
             da: 0.42,
             dl: 0.77,
             ar: 0.65,
-            baseLength: 75,
+            baseLength: 0.09375, // 75/800
             maxDepthRange: [2, 6],
             strokeWidthFactor: 1.4,
             color: '#2a2a2a'
@@ -346,7 +330,7 @@ export class PresetLibrary {
             da: 0.48,
             dl: 0.79,
             ar: 0.7,
-            baseLength: 105,
+            baseLength: 0.13125, // 105/800
             maxDepthRange: [3, 8],
             strokeWidthFactor: 1.1,
             color: '#4a4a4a'
@@ -355,7 +339,7 @@ export class PresetLibrary {
             da: 0.55,
             dl: 0.81,
             ar: 0.75,
-            baseLength: 135,
+            baseLength: 0.16875, // 135/800
             maxDepthRange: [4, 10],
             strokeWidthFactor: 0.85,
             color: '#6a6a6a'

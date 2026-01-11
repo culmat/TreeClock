@@ -1,7 +1,5 @@
 {
   "global": {
-    "width": 800,
-    "height": 800,
     "backgroundColor": "#ffffff",
     "enableGlow": true,
     "enableBlur": true,
@@ -11,7 +9,7 @@
     "da": 0.4,
     "dl": 0.75,
     "ar": 0.02,
-    "baseLength": 80,
+    "baseLength": 0.1,
     "maxDepthRange": [
       2,
       4
@@ -23,7 +21,7 @@
     "da": 0.54,
     "dl": 0.72,
     "ar": 0.01,
-    "baseLength": 110,
+    "baseLength": 0.1375,
     "maxDepthRange": [
       1,
       8
@@ -35,7 +33,7 @@
     "da": 0.58,
     "dl": 0.52,
     "ar": 0.22,
-    "baseLength": 140,
+    "baseLength": 0.175,
     "maxDepthRange": [
       1,
       12

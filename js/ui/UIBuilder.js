@@ -228,9 +228,15 @@ export class UIBuilder {
   createGlobalPanel() {
     const panel = this.createPanel('global', 'Global Settings');
 
-    // Canvas size
-    this.addNumberControl(panel, 'Width', 'global.width', 400, 2000, 100);
-    this.addNumberControl(panel, 'Height', 'global.height', 400, 2000, 100);
+    // Responsive sizing info message
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'info-message';
+    infoDiv.innerHTML = `
+      <p><strong>📐 Responsive Sizing</strong></p>
+      <p>The clock automatically adapts to your container size.
+      Width and height are no longer configurable.</p>
+    `;
+    panel.appendChild(infoDiv);
 
     // Background color (grayscale)
     this.addColorControl(panel, 'Background Color', 'global.backgroundColor');
@@ -248,7 +254,7 @@ export class UIBuilder {
     this.addSliderControl(panel, 'Angle Delta (da)', `${hand}Params.da`, 0.1, 1.0, 0.01);
     this.addSliderControl(panel, 'Length Decay (dl)', `${hand}Params.dl`, 0.5, 0.95, 0.01);
     this.addSliderControl(panel, 'Randomness (ar)', `${hand}Params.ar`, 0.0, 1.0, 0.01);
-    this.addSliderControl(panel, 'Base Length', `${hand}Params.baseLength`, 50, 250, 5);
+    this.addSliderControl(panel, 'Base Length (relative)', `${hand}Params.baseLength`, 0.05, 0.3, 0.01);
     this.addRangeControl(panel, 'Complexity Range', `${hand}Params.maxDepthRange`, 1, 12);
     this.addSliderControl(panel, 'Stroke Width Factor', `${hand}Params.strokeWidthFactor`, 0.3, 2.0, 0.1);
     this.addColorControl(panel, 'Color (Grayscale)', `${hand}Params.color`);

@@ -15,8 +15,6 @@ export class ConfigurationManager {
   getDefaultConfig() {
     return {
       global: {
-        width: 800,
-        height: 800,
         backgroundColor: '#ffffff',
         enableGlow: false,
         enableBlur: false,
@@ -26,7 +24,7 @@ export class ConfigurationManager {
         da: 0.4,
         dl: 0.75,
         ar: 0.6,
-        baseLength: 80,
+        baseLength: 0.1, // Relative to viewBox (10%)
         maxDepthRange: [1, 6],
         strokeWidthFactor: 1.5,
         color: '#333333'
@@ -35,7 +33,7 @@ export class ConfigurationManager {
         da: 0.5,
         dl: 0.8,
         ar: 0.7,
-        baseLength: 110,
+        baseLength: 0.1375, // Relative to viewBox (13.75%)
         maxDepthRange: [1, 8],
         strokeWidthFactor: 1.0,
         color: '#555555'
@@ -44,7 +42,7 @@ export class ConfigurationManager {
         da: 0.6,
         dl: 0.82,
         ar: 0.8,
-        baseLength: 140,
+        baseLength: 0.175, // Relative to viewBox (17.5%)
         maxDepthRange: [1, 10],
         strokeWidthFactor: 0.8,
         color: '#777777'
@@ -235,11 +233,9 @@ export class ConfigurationManager {
 
     // Validate global settings
     if (config.global) {
-      if (config.global.width && (config.global.width < 100 || config.global.width > 5000)) {
-        errors.push('Width must be between 100 and 5000');
-      }
-      if (config.global.height && (config.global.height < 100 || config.global.height > 5000)) {
-        errors.push('Height must be between 100 and 5000');
+      // Warn if old width/height fields are present
+      if (config.global.width !== undefined || config.global.height !== undefined) {
+        errors.push('Width/Height fields should be removed - use migration script to convert configs');
       }
     }
 
@@ -257,8 +253,14 @@ export class ConfigurationManager {
         if (params.ar !== undefined && (params.ar < 0.0 || params.ar > 1.0)) {
           errors.push(`${hand}.ar must be between 0.0 and 1.0`);
         }
-        if (params.baseLength !== undefined && (params.baseLength < 50 || params.baseLength > 250)) {
-          errors.push(`${hand}.baseLength must be between 50 and 250`);
+        // New validation for relative baseLength
+        if (params.baseLength !== undefined) {
+          if (params.baseLength > 1) {
+            errors.push(`${hand}.baseLength appears to be absolute pixels (${params.baseLength}) - should be relative (0-1). Use migration script.`);
+          }
+          if (params.baseLength < 0.05 || params.baseLength > 0.3) {
+            errors.push(`${hand}.baseLength must be between 0.05 and 0.3 (currently ${params.baseLength})`);
+          }
         }
         if (params.maxDepthRange && params.maxDepthRange.length === 2) {
           const [min, max] = params.maxDepthRange;

@@ -6,6 +6,9 @@ import { TreeHand } from './TreeHand.js';
 import { SVGFilters } from '../effects/SVGFilters.js';
 import { TimeUtils } from '../utils/TimeUtils.js';
 
+// Fixed viewBox size for consistent coordinate system
+const VIEWBOX_SIZE = 1000;
+
 export class TreeClock {
   /**
    * @param {string} containerId - ID of container element
@@ -24,12 +27,17 @@ export class TreeClock {
       second: null
     };
 
-    this.centerX = this.config.global.width / 2;
-    this.centerY = this.config.global.height / 2;
+    // Fixed center point based on viewBox
+    this.centerX = VIEWBOX_SIZE / 2;
+    this.centerY = VIEWBOX_SIZE / 2;
 
     // Animation state
     this.updateInterval = null;
     this.isRunning = false;
+
+    // Resize handling
+    this.resizeHandler = null;
+    this.resizeDebounceTimer = null;
   }
 
   /**
@@ -40,8 +48,6 @@ export class TreeClock {
   mergeWithDefaults(userConfig) {
     const defaultConfig = {
       global: {
-        width: 800,
-        height: 800,
         backgroundColor: '#ffffff',
         enableGlow: false,
         enableBlur: false,
@@ -51,7 +57,7 @@ export class TreeClock {
         da: 0.4,
         dl: 0.75,
         ar: 0.6,
-        baseLength: 80,
+        baseLength: 0.1, // Relative to viewBox (10%)
         maxDepthRange: [1, 6],
         strokeWidthFactor: 1.5,
         color: '#333333'
@@ -60,7 +66,7 @@ export class TreeClock {
         da: 0.5,
         dl: 0.8,
         ar: 0.7,
-        baseLength: 110,
+        baseLength: 0.1375, // Relative to viewBox (13.75%)
         maxDepthRange: [1, 8],
         strokeWidthFactor: 1.0,
         color: '#555555'
@@ -69,7 +75,7 @@ export class TreeClock {
         da: 0.6,
         dl: 0.82,
         ar: 0.8,
-        baseLength: 140,
+        baseLength: 0.175, // Relative to viewBox (17.5%)
         maxDepthRange: [1, 10],
         strokeWidthFactor: 0.8,
         color: '#777777'
@@ -92,6 +98,7 @@ export class TreeClock {
     this.createFilters();
     this.createHands();
     this.startClock();
+    this.setupResizeListener();
   }
 
   /**
@@ -102,7 +109,7 @@ export class TreeClock {
 
     this.svg = this.container
       .append('svg')
-      .attr('viewBox', `0 0 ${this.config.global.width} ${this.config.global.height}`)
+      .attr('viewBox', `0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`)
       .attr('width', '100%')
       .attr('height', '100%')
       .attr('preserveAspectRatio', 'xMidYMid meet')
@@ -285,10 +292,55 @@ export class TreeClock {
   }
 
   /**
+   * Setup window resize listener for responsive behavior
+   */
+  setupResizeListener() {
+    this.resizeHandler = this.handleResize.bind(this);
+    window.addEventListener('resize', this.resizeHandler);
+    window.addEventListener('orientationchange', this.resizeHandler);
+  }
+
+  /**
+   * Handle resize with debouncing
+   */
+  handleResize() {
+    // Debounce resize events (300ms delay)
+    if (this.resizeDebounceTimer) {
+      clearTimeout(this.resizeDebounceTimer);
+    }
+
+    this.resizeDebounceTimer = setTimeout(() => {
+      this.onResize();
+    }, 300);
+  }
+
+  /**
+   * Called after resize (debounced)
+   * SVG scales automatically due to viewBox, so nothing to do
+   */
+  onResize() {
+    // SVG automatically scales due to width="100%", height="100%", and preserveAspectRatio
+    // No need to regenerate trees or recalculate anything
+    console.log('Window resized - SVG auto-scaled');
+  }
+
+  /**
    * Destroy the clock and clean up
    */
   destroy() {
     this.stopClock();
+
+    // Remove resize listeners
+    if (this.resizeHandler) {
+      window.removeEventListener('resize', this.resizeHandler);
+      window.removeEventListener('orientationchange', this.resizeHandler);
+    }
+
+    // Clear any pending debounce timer
+    if (this.resizeDebounceTimer) {
+      clearTimeout(this.resizeDebounceTimer);
+    }
+
     if (this.container) {
       this.container.selectAll('*').remove();
     }
