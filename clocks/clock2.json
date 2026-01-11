@@ -1,0 +1,46 @@
+{
+  "global": {
+    "width": 800,
+    "height": 800,
+    "backgroundColor": "#ffffff",
+    "enableGlow": true,
+    "enableBlur": true,
+    "enableShadow": true
+  },
+  "hourParams": {
+    "da": 0.4,
+    "dl": 0.75,
+    "ar": 0.02,
+    "baseLength": 80,
+    "maxDepthRange": [
+      2,
+      4
+    ],
+    "strokeWidthFactor": 1.5,
+    "color": "#333333"
+  },
+  "minuteParams": {
+    "da": 0.54,
+    "dl": 0.72,
+    "ar": 0.01,
+    "baseLength": 110,
+    "maxDepthRange": [
+      1,
+      8
+    ],
+    "strokeWidthFactor": 1,
+    "color": "#555555"
+  },
+  "secondParams": {
+    "da": 0.58,
+    "dl": 0.52,
+    "ar": 0.22,
+    "baseLength": 140,
+    "maxDepthRange": [
+      1,
+      12
+    ],
+    "strokeWidthFactor": 0.4,
+    "color": "#9a9996"
+  }
+}
