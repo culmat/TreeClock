@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Clock - Configuration Builder</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="config-container">
+        <!-- Configuration Controls Panel -->
+        <div class="config-panel" id="config-controls">
+            <!-- UI will be generated here by UIBuilder -->
+        </div>
+
+        <!-- Resizer -->
+        <div class="resizer" id="resizer"></div>
+
+        <!-- Live Preview Panel -->
+        <div class="preview-panel">
+            <div style="width: 100%; max-width: 800px;">
+                <div id="preview-container"></div>
+                <div class="stats">
+                    <div>FPS: <span id="fps">--</span></div>
+                    <div>Total Branches: <span id="branch-count">--</span></div>
+                </div>
+                <div style="margin-top: 15px; text-align: center;">
+                    <a href="index.html" style="color: #333; text-decoration: none;">← Back to Clock</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import D3.js from CDN -->
+    <script type="module">
+        import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+
+        // Make d3 globally available
+        window.d3 = d3;
+    </script>
+
+    <!-- Configuration Builder Application -->
+    <script type="module">
+        import { TreeClock } from './js/core/TreeClock.js';
+        import { ConfigurationManager } from './js/core/ConfigurationManager.js';
+        import { UIBuilder } from './js/ui/UIBuilder.js';
+
+        // Wait for DOM to be ready
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create configuration manager
+            const configManager = new ConfigurationManager();
+
+            // Try to load saved configuration
+            configManager.loadFromLocalStorage();
+
+            // Create tree clock for live preview
+            const previewClock = new TreeClock('preview-container', configManager.getConfig());
+            previewClock.initialize();
+
+            // Create UI builder
+            const uiBuilder = new UIBuilder('config-controls', configManager, previewClock);
+            uiBuilder.build();
+
+            // FPS counter
+            let lastTime = performance.now();
+            let frameCount = 0;
+            let fps = 0;
+
+            function updateStats() {
+                frameCount++;
+                const currentTime = performance.now();
+                const elapsed = currentTime - lastTime;
+
+                if (elapsed >= 1000) {
+                    fps = Math.round(frameCount / (elapsed / 1000));
+                    document.getElementById('fps').textContent = fps;
+                    frameCount = 0;
+                    lastTime = currentTime;
+                }
+
+                // Count total branches
+                let totalBranches = 0;
+                if (previewClock.hands.hour) totalBranches += previewClock.hands.hour.branches.length;
+                if (previewClock.hands.minute) totalBranches += previewClock.hands.minute.branches.length;
+                if (previewClock.hands.second) totalBranches += previewClock.hands.second.branches.length;
+                document.getElementById('branch-count').textContent = totalBranches;
+
+                requestAnimationFrame(updateStats);
+            }
+
+            updateStats();
+
+            // Resizer functionality
+            const resizer = document.getElementById('resizer');
+            const configPanel = document.getElementById('config-controls');
+            const container = document.querySelector('.config-container');
+
+            let isResizing = false;
+
+            resizer.addEventListener('mousedown', (e) => {
+                isResizing = true;
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isResizing) return;
+
+                const containerRect = container.getBoundingClientRect();
+                const newWidth = e.clientX - containerRect.left - 20; // Subtract padding
+                const containerWidth = containerRect.width - 40; // Subtract total padding
+
+                // Calculate percentage (between 20% and 80%)
+                let percentage = (newWidth / containerWidth) * 100;
+                percentage = Math.max(20, Math.min(80, percentage));
+
+                configPanel.style.flex = `0 0 ${percentage}%`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isResizing) {
+                    isResizing = false;
+                    document.body.style.cursor = '';
+                    document.body.style.userSelect = '';
+                }
+            });
+
+            // Make instances globally accessible for debugging
+            window.configManager = configManager;
+            window.previewClock = previewClock;
+            window.uiBuilder = uiBuilder;
+
+            console.log('Configuration Builder initialized');
+        });
+    </script>
+</body>
+</html>
